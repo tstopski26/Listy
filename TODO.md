@@ -1,7 +1,7 @@
 # Listy To-Do List (Next Session)
 
 ## 5 High-Leverage Upgrades
-- [ ] **1. Enable `web_search` for eBay & Mercari Comps**
+- [x] **1. Enable `web_search` for eBay & Mercari Comps** *(Brave Search active)*
   - Choose a provider: **Brave Search** (recommended for reliable `site:ebay.com` / `site:mercari.com` comps, free-tier API key), **DuckDuckGo** (key-free experimental plugin), or **Ollama Web Search** (key-free with `ollama signin`).
 - [ ] **2. Set Up Batch Processing from `/Users/thomasstopski/Desktop/photos for Listy`**
   - Group item photos into subfolders by SKU/item (e.g. `2310-patagonia-fleece/`) with a quick `notes.txt` (weight, COGS, flaws), then run a batch into `listings-drafts/` and Nifty.ai.
