@@ -1,0 +1,102 @@
+OPENCLAW & LISTY TRAINING SESSION SUMMARY
+Date: 2026-12-09 (EST)
+Owner: Thomas Stopski (gateway-owner)
+Host: Thomas's Mac Mini (macOS 27.2.1 arm64)
+Workspace: /Users/thomasstopski/.openclaw/workspace
+======================================================================
+
+1. ASSISTANT & WORKSPACE IDENTITY
+----------------------------------------------------------------------
+- Configured assistant identity as SAM (emoji: compass) with a concise,
+  practical, no-fluff communication style.
+- Recorded durable preferences, setup notes, and daily logs in:
+  - /Users/thomasstopski/.openclaw/workspace/memory/2026-12-09.md
+  - /Users/thomasstopski/.openclaw/workspace/MEMORY.md
+
+2. RESELLING STACK ("LISTY") & DASHBOARD WIDGET
+----------------------------------------------------------------------
+- Created workspace skill:
+  - /Users/thomasstopski/.openclaw/workspace/skills/reselling/SKILL.md
+  - Covers eBay (Top Rated Seller: 30-day free returns, 1-business-day
+    shipping, 10% Top Rated Plus FVF discount), Poshmark (20%), and
+    Mercari (10%).
+- Configured specialist sub-agent rules in AGENTS.md (reselling-specialist)
+  and created local batch folder:
+  - /Users/thomasstopski/.openclaw/workspace/listings-drafts/
+- Created and pinned the interactive "Listy" dashboard widget (name: listy)
+  on the main dashboard tab with:
+  - Quick Intake Form (Item/Brand/Style, Size/Color, Weight, Mode,
+    Condition/Flaws, Measurements/Notes)
+  - "Run Reselling Specialist" button (prompt capability enabled)
+  - Local Quick Net Profit Estimator comparing eBay, Poshmark, and Mercari
+- Restored and pinned the Listy widget to the active dashboard session.
+
+3. BROWSER & NIFTY.AI INTEGRATION
+----------------------------------------------------------------------
+- Installed Google Chrome (/Applications/Google Chrome.app) via Homebrew.
+- Signed into Nifty.ai (https://app.nifty.ai/) inside the OpenClaw browser
+  (profile: "openclaw") using email/password.
+- Created learned skill: nifty-draft-listing (for creating Draft-only
+  listings in Nifty.ai with Title, Brand, Category, Color, Condition,
+  Price, COGS, SKU, Weight lb/oz, and Package Dimensions LxWxH).
+- Established photo staging folder:
+  - /Users/thomasstopski/Desktop/photos for Listy
+- Created two verified Nifty.ai drafts:
+  - #2309: Disney Toy Story Gingerbread House Popcorn Bucket ($55, 2 lb 11 oz, 13x10x9.5)
+  - #2306: Starbucks 2026 Glass Bearista Cold Cup Surprise Box BUNNY ($85, $40 COGS, 2 lb 1.3 oz, 12x9x7)
+- Safety rule: Never publish listings or alter live marketplace/Nifty
+  accounts without explicit approval.
+
+4. TELEGRAM BOT CONNECTION
+----------------------------------------------------------------------
+- Diagnosed initial 401 unauthorized token error via:
+  openclaw channels status --probe
+- Updated channels.telegram.botToken with a valid BotFather token
+  (stored securely in OpenClaw config without echoing).
+- Configured access control:
+  - dmPolicy: "allowlist"
+  - allowFrom: ["9083835310"] (Thomas Stopski only)
+  - groups: { "*": { requireMention: true } }
+- Verified Telegram bot @thomas_listy_bot is enabled, running, and
+  connected in polling mode, routing to the main agent (SAM).
+
+5. GITHUB & LISTY REPOSITORY SETUP
+----------------------------------------------------------------------
+- Installed GitHub CLI (gh 2.106.1) via Homebrew (brew install gh).
+- Connected GitHub account (tstopski26) via OpenClaw's masked
+  GitHub Identity Settings flow (managed OAuth; scopes: repo, workflow,
+  read:org, gist).
+- Configured Git credential helper via: gh auth setup-git
+- Cloned https://github.com/tstopski26/Listy.git into:
+  - /Users/thomasstopski/.openclaw/workspace/Listy
+- Initialized repository with README.md and .gitignore, committed
+  (aa95825 "Initial commit"), and pushed main to origin/main.
+
+6. LOCAL LLM FALLBACK & MEMORY EMBEDDINGS
+----------------------------------------------------------------------
+- Registered local Ollama server (http://127.0.0.1:11434, api: "ollama")
+  under models.providers.ollama with model gemma4:e4b (9.5 GB).
+- Added ollama/gemma4:e4b as the fallback model behind primary model
+  google/gemini-4-hydrogen (verified via openclaw models fallbacks list).
+- Pulled local embedding model nomic-embed-text:latest (274 MB) in Ollama.
+- Configured memory.search to use:
+  - provider: "ollama"
+  - model: "nomic-embed-text"
+- Created scheduled automation:
+  - Name: Nightly Memory Save
+  - Job ID: 708f4a56-27e9-4a63-8c7f-38d8db15e8f9
+  - Schedule: 30 23 * * * (11:30 PM America/New_York, daily)
+  - Target: isolated session, delivery: none
+  - Task: Review memory/YYYY-MM-DD.md, fold durable facts into MEMORY.md,
+    and refresh local nomic-embed-text embeddings.
+
+7. OPTIONAL NEXT STEPS / REMINDERS
+----------------------------------------------------------------------
+- Restart the OpenClaw Gateway (openclaw gateway restart) if you want
+  live memory_search queries to switch immediately from keyword-only to
+  Ollama nomic-embed-text embeddings.
+- Enable web_search (Brave Search, DuckDuckGo, or Ollama Web Search) for
+  automated eBay & Mercari sold comp lookups.
+- Add an inventory/SKU/COGS tracker file inside /Listy and push updates
+  to GitHub after each work session or milestone ("commit and push Listy").
+======================================================================
