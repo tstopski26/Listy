@@ -41,6 +41,36 @@ Write a clean, scannable item description containing:
 - Always append this exact policy note at the bottom of every eBay draft:
   `30-day free returns. Ships within 1 business day.`
 
+## Category & Shipping Templates
+
+Use these defaults unless the user provides category-specific overrides:
+
+### 1. Apparel (Tops, Outerwear, Denim/Pants)
+- **Measurements:**
+  - *Tops / Outerwear:* Pit-to-Pit, Length (shoulder/collar to hem), Sleeve.
+  - *Bottoms:* Waist (flat), Front Rise, Inseam, Leg Opening.
+- **Condition Checklist:** Pilling, stains, fading, odors, zipper/button function, fabric/care tag intact.
+- **Default Shipping:**
+  - **eBay:** ≤15.9 oz → **USPS Ground Advantage** (poly mailer); 1–3 lb → compare **USPS Ground Advantage** vs. **Priority Mail Padded Flat Rate Envelope**.
+  - **Poshmark:** Standard Priority label (up to 5 lb).
+  - **Mercari:** Match actual packaged weight tier (typically 8 oz, 1 lb, or 2 lb).
+
+### 2. Shoes & Footwear
+- **Specs:** US/EU/UK size, width, style/SKU code, original box included (Yes/No).
+- **Condition Checklist:** Outsole tread wear, heel drag, toe creasing, scuffs, insole/lining wear, glue separation.
+- **Default Shipping:**
+  - **eBay:** Boxed **USPS Ground Advantage** vs. **Priority Mail Cubic / Shoe Box** (check dimensional weight).
+  - **Poshmark:** Standard Priority label (up to 5 lb).
+  - **Mercari:** 2–3 lb boxed label (verify L×W×H for dim weight).
+
+### 3. Hard Goods & Collectibles (Popcorn Buckets, Drinkware, Toys, Decor)
+- **Specs:** Exact boxed **L × W × H**, boxed **Weight (lb + oz)**, factory/edition stamps (e.g. FAC code), original tags/packaging.
+- **Condition Checklist:** Scratches, paint rubs, chips/cracks, strap/hinge integrity, light-up/sound function tested (if applicable).
+- **Default Shipping:**
+  - **eBay:** **USPS Ground Advantage** for compact boxes; compare **USPS Priority Cubic** vs. **UPS Ground Saver** / **FedEx Ground Economy** when box >12" or >3 lb.
+  - **Poshmark:** Standard Priority label (up to 5 lb; flag overweight/fragile items).
+  - **Mercari:** Enter exact boxed weight + L×W×H so dim-weight surcharges are avoided.
+
 ## Nifty.ai Draft Entry Rules (When Approved)
 
 When the user explicitly approves creating a draft in Nifty.ai:

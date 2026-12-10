@@ -9,7 +9,7 @@
   - Send item photos + quick details (*SKU, weight, dimensions, COGS*) from your phone while prepping/weighing so drafts are waiting when you open the dashboard.
 - [x] **4. Add a Lightweight SKU + COGS Tracker (`inventory.csv`) in `Listy`** *(seeded with #2309 & #2306; auto-updated on new drafts)*
   - Track `SKU`, `Item`, `COGS`, `Weight`, `Dimensions`, `Bin/Shelf`, and `Status` inside `/Users/thomasstopski/.openclaw/workspace/Listy` and back it up to GitHub.
-- [ ] **5. Pre-Set Category & Shipping Templates in `skills/reselling/SKILL.md`**
+- [x] **5. Pre-Set Category & Shipping Templates in `skills/reselling/SKILL.md`** *(Apparel, Shoes, Hard Goods/Collectibles)*
   - Add default measurement checklists and shipping tiers (Ground Advantage, Priority Cubic, Poshmark/Mercari labels) for your top categories (*Apparel*, *Shoes*, *Hard Goods/Collectibles*).
 
 ## Quick Morning Check
