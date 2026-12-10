@@ -7,7 +7,7 @@
   - Group item photos into subfolders by SKU/item (e.g. `2310-patagonia-fleece/`) with a quick `notes.txt` (weight, COGS, flaws), then run a batch into `listings-drafts/` and Nifty.ai.
 - [x] **3. Standardize Telegram Photo-to-Draft Capture (`@thomas_listy_bot`)** *(Option B: auto-create unpublished Nifty.ai Draft)*
   - Send item photos + quick details (*SKU, weight, dimensions, COGS*) from your phone while prepping/weighing so drafts are waiting when you open the dashboard.
-- [ ] **4. Add a Lightweight SKU + COGS Tracker (`inventory.csv`) in `Listy`**
+- [x] **4. Add a Lightweight SKU + COGS Tracker (`inventory.csv`) in `Listy`** *(seeded with #2309 & #2306; auto-updated on new drafts)*
   - Track `SKU`, `Item`, `COGS`, `Weight`, `Dimensions`, `Bin/Shelf`, and `Status` inside `/Users/thomasstopski/.openclaw/workspace/Listy` and back it up to GitHub.
 - [ ] **5. Pre-Set Category & Shipping Templates in `skills/reselling/SKILL.md`**
   - Add default measurement checklists and shipping tiers (Ground Advantage, Priority Cubic, Poshmark/Mercari labels) for your top categories (*Apparel*, *Shoes*, *Hard Goods/Collectibles*).

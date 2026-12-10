@@ -59,6 +59,11 @@ When the owner (`9083835310`) sends item photos with prep details (e.g. `SKU | W
 - If weight, dimensions, and COGS are present (and Nifty.ai is signed in), **automatically create an unpublished Draft** in Nifty.ai via `nifty-draft-listing` without asking for another confirmation—still **never** click Publish / List item.
 - Reply in Telegram with the Nifty Draft URL, suggested price range, and any missing info needed before listing.
 
+## Inventory Tracker (`Listy/inventory.csv`)
+- Whenever a new item is drafted (from dashboard, batch folder, or Telegram), append or update its row in `/Users/thomasstopski/.openclaw/workspace/Listy/inventory.csv` with:
+  `SKU,Item,Brand,Category,COGS,List_Price,Weight,Dimensions,Bin_Shelf,Status,Nifty_Draft_URL,Date_Added,Notes`.
+- Keep `Status` as `Draft` until the user confirms it is listed or sold.
+
 ## Boundaries
 
 - **Never** publish listings, send messages, or alter live marketplace accounts without explicit user approval.
