@@ -12,10 +12,10 @@ Use this procedure when the user explicitly asks to create a draft listing in Ni
 - Navigate directly to `https://app.nifty.ai/inventory/add` using `browser(action="navigate", dashboard="nifty-login", targetUrl="https://app.nifty.ai/inventory/add")` because clicking the Add button on `/inventory` can fail when covered by an overlay.
 - Run `browser(action="snapshot", dashboard="nifty-login")` to capture current form refs.
 
-## 2. Stage and Upload Buyer-Facing Photos
+## 2. Optimize, Stage, and Upload Media
 
-- Copy only buyer-facing item photos into `/tmp/openclaw/uploads/` (exclude internal box-note, weight-sticker, or whiteboard spec photos) because `browser(action="upload")` rejects paths outside the inbound/uploads directory.
-- Call `browser(action="upload", dashboard="nifty-login", element="input[type='file']", paths=[...])` using `element: "input[type='file']"` because the dropzone intercepts clicks on the Choose File ref.
+- Optimize buyer-facing photos locally into `/tmp/openclaw/uploads/` using `/Users/thomasstopski/.openclaw/workspace/Listy/scripts/optimize_photo <in> <out>` (pass `--keep-bg` for dark/light-up shots so glow is preserved) in display order (Hero first); exclude internal box-note, weight-sticker, or whiteboard spec photos, and copy any `.mp4` demo video into `/tmp/openclaw/uploads/` as well because `browser(action="upload")` rejects paths outside the inbound/uploads directory.
+- Call `browser(action="upload", profile="openclaw", element="input[type='file']", paths=[...])` using `element: "input[type='file']"` because the dropzone intercepts clicks on the Choose File ref.
 
 ## 3. Fill All Derivable Fields
 
