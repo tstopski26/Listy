@@ -35,6 +35,9 @@ brew install --cask google-chrome
    mkdir -p ~/.openclaw/workspace/skills/tax-strategist
    cp ~/.openclaw/workspace/Listy/workspace-backup/skills/tax-strategist/SKILL.md ~/.openclaw/workspace/skills/tax-strategist/SKILL.md
 
+   mkdir -p ~/.openclaw/workspace/skills/social-media-strategist
+   cp ~/.openclaw/workspace/Listy/workspace-backup/skills/social-media-strategist/SKILL.md ~/.openclaw/workspace/skills/social-media-strategist/SKILL.md
+
    mkdir -p ~/.openclaw/agents/main/agent/workshop-skills/nifty-draft-listing
    cp ~/.openclaw/workspace/Listy/workspace-backup/skills/nifty-draft-listing/SKILL.md ~/.openclaw/agents/main/agent/workshop-skills/nifty-draft-listing/SKILL.md
    ```
