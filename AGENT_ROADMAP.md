@@ -8,7 +8,7 @@
 4. **Inventory Management** — `Listy/inventory.csv` single source of truth synced with Nifty drafts (`SKU`, `Bin_Shelf`, `COGS`, `List_Price`, `Date_Added`, `Status`).
 5. **Time-Based Inventory Clearance Strategy** — Weekly automated scan of `Date_Added` for **eBay-only** markdown gates at **90 days**, **150 days**, and **210 days** (no deals/markdowns on Poshmark).
 6. **Pulling and Packaging** — Morning Telegram pick list sorted by `Bin_Shelf` with pre-recorded box dimensions and weight.
-7. **Label Creation** — Rate-check & anomaly guard (enforcing `$10.95` eBay flat-rate preset for `<10 lbs` vs. calculated for `>=10 lbs`, and Poshmark 5 lb label checks).
+7. **Label Creation** — Carrier rate comparison at print time using recorded `L×W×H` + weight (while listings use preset fixed-rate shipping categories by item type & weight; `$10.95` preset for `<10 lbs`, calculated only for `>=10 lbs` / oversized).
 8. **Post Office Drop Off** — Snap drop-off receipt to `@thomas_listy_bot` to log confirmation and guard eBay 1-business-day handling SLA.
 9. **Buyer / Customer Communication** — Draft-only reply assistant + instant offer net-profit calculator.
 10. **Returns, Refunds, Restock** — Return triage loop updating `inventory.csv` P&L, restock status, and condition notes.

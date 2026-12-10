@@ -45,7 +45,7 @@ Write a clean, scannable item description containing:
 
 Use these defaults unless the user provides category-specific overrides:
 
-- **eBay Shipping Preference:** Default to **flat-rate buyer-paid shipping** (**$10.95 flat-rate preset** for items **<10 lbs**). Use **calculated shipping** only for **≥10 lbs** or very large/oversized items where flat-rate could lose profit on distant zones.
+- **eBay Shipping Preference:** Default to **preset fixed-rate shipping categories** based on item type/category and weight (e.g., **$10.95 flat-rate preset** for items **<10 lbs**), mirrored across active platforms. Use **calculated shipping** only for **≥10 lbs** or very large/oversized items. Box dimensions (`L×W×H`) are still recorded in `inventory.csv` / Nifty so you can compare carrier rates at label-print time.
 
 ### 1. Apparel (Tops, Outerwear, Denim/Pants)
 - **Measurements:**
