@@ -45,6 +45,8 @@ Write a clean, scannable item description containing:
 
 Use these defaults unless the user provides category-specific overrides:
 
+- **eBay Shipping Preference:** Default to **flat-rate buyer-paid shipping** (e.g., **$10.95 flat-rate preset** for ~3 lb boxes). Use **calculated shipping** only for very large or heavy items where flat-rate could lose profit on distant zones.
+
 ### 1. Apparel (Tops, Outerwear, Denim/Pants)
 - **Measurements:**
   - *Tops / Outerwear:* Pit-to-Pit, Length (shoulder/collar to hem), Sleeve.
