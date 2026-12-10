@@ -14,5 +14,5 @@
 10. **Returns, Refunds, Restock** — Return triage loop updating `inventory.csv` P&L, restock status, and condition notes.
 11. **Distributions** — Weekly/monthly net profit, tax reserve %, sourcing budget %, and safe owner draw calculator.
 12. **Statistics** — Weekly dashboard/Telegram scorecard (Revenue, Net Margin, Avg COGS, STR, Days-to-Sell, eBay vs. Poshmark).
-13. **Business Trajectory / Growth Planning** — Monthly analysis of highest profit-per-hour categories and active-listing targets.
+13. **Business Trajectory / Growth Planning** — Monthly analysis of highest profit-per-hour categories, active-listing targets, and progress toward the **2027 $40K–$50K Net Profit milestone** for LLC formation.
 14. **Tax Preparation / Tax Reduction ("Taxi")** — Year-round Schedule C expense, COGS, supplies, and write-off logger; ingests your monthly **MileIQ** report (CSV/PDF) via Telegram/dashboard to apply the current-year IRS mileage deduction automatically.
