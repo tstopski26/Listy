@@ -1,0 +1,1 @@
+Skill instructions were already served whole earlier in the current model context. Reuse that content; the full document will be served again if compaction removes it.
