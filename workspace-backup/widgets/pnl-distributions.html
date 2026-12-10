@@ -1,0 +1,320 @@
+<div id="pnl-dist-widget">
+  <style>
+    #pnl-dist-widget {
+      font-family: var(--font-body, system-ui, -apple-system, sans-serif);
+      color: var(--text, #e5e7eb);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 4px 2px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    #pnl-dist-widget * { box-sizing: border-box; }
+    #pnl-dist-widget .pw-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    #pnl-dist-widget .pw-sub {
+      font-size: 12px;
+      color: var(--muted, #9ca3af);
+    }
+    #pnl-dist-widget .pw-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border, rgba(255,255,255,0.14));
+      background: var(--elevated, rgba(255,255,255,0.05));
+      color: var(--warn, #fbbf24);
+      font-weight: 600;
+    }
+    #pnl-dist-widget .pw-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+    }
+    #pnl-dist-widget .pw-kpi {
+      padding: 9px 10px;
+      border-radius: var(--radius, 8px);
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--card, rgba(255,255,255,0.03));
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    #pnl-dist-widget .pw-kpi-lbl {
+      font-size: 11px;
+      color: var(--muted, #9ca3af);
+    }
+    #pnl-dist-widget .pw-kpi-val {
+      font-family: var(--font-mono, monospace);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-strong, #fff);
+    }
+    #pnl-dist-widget .pw-kpi-val.ok { color: var(--ok, #34d399); }
+    #pnl-dist-widget .pw-kpi-val.accent { color: var(--accent, #60a5fa); }
+    #pnl-dist-widget .pw-kpi-sub {
+      font-size: 11px;
+      color: var(--muted, #9ca3af);
+    }
+    #pnl-dist-widget .pw-section {
+      border-top: 1px solid var(--border, rgba(255,255,255,0.12));
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #pnl-dist-widget .pw-sec-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-strong, #fff);
+    }
+    #pnl-dist-widget .pw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px;
+    }
+    #pnl-dist-widget .pw-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    #pnl-dist-widget label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted, #9ca3af);
+    }
+    #pnl-dist-widget input[type="number"] {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: var(--radius, 8px);
+      border: 1px solid var(--border, rgba(255,255,255,0.16));
+      background: var(--surface, rgba(0,0,0,0.2));
+      color: var(--text-strong, #fff);
+      font-family: var(--font-mono, monospace);
+      font-size: 13px;
+    }
+    #pnl-dist-widget .pw-slider-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    #pnl-dist-widget input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent, #3b82f6);
+    }
+    #pnl-dist-widget .pw-pct {
+      font-family: var(--font-mono, monospace);
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 44px;
+      text-align: right;
+    }
+    #pnl-dist-widget .pw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    #pnl-dist-widget button {
+      cursor: pointer;
+      border-radius: var(--radius, 8px);
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border, rgba(255,255,255,0.16));
+      background: var(--elevated, rgba(255,255,255,0.06));
+      color: var(--text, #e5e7eb);
+    }
+    #pnl-dist-widget button.pw-primary {
+      background: var(--accent, #3b82f6);
+      color: var(--accent-fg, #fff);
+      border-color: transparent;
+    }
+    #pnl-dist-widget .pw-status {
+      font-size: 11px;
+      color: var(--muted, #9ca3af);
+    }
+  </style>
+
+  <div class="pw-head">
+    <span class="pw-sub">eBay &amp; Poshmark P&amp;L · Interactive Distribution Planner</span>
+    <span class="pw-badge">Prototype (Sample Data)</span>
+  </div>
+
+  <div class="pw-kpis">
+    <div class="pw-kpi">
+      <span class="pw-kpi-lbl">Net Operating Profit</span>
+      <span id="pw-net" class="pw-kpi-val">$0.00</span>
+      <span id="pw-margin" class="pw-kpi-sub">Margin: 0.0%</span>
+    </div>
+    <div class="pw-kpi">
+      <span class="pw-kpi-lbl">Tax Reserve</span>
+      <span id="pw-tax" class="pw-kpi-val accent">$0.00</span>
+      <span id="pw-tax-sub">25% set-aside</span>
+    </div>
+    <div class="pw-kpi">
+      <span class="pw-kpi-lbl">Sourcing Reinvest</span>
+      <span id="pw-reinvest" class="pw-kpi-val">$0.00</span>
+      <span id="pw-reinvest-sub">20% budget</span>
+    </div>
+    <div class="pw-kpi">
+      <span class="pw-kpi-lbl">Safe Owner Draw</span>
+      <span id="pw-draw" class="pw-kpi-val ok">$0.00</span>
+      <span id="pw-draw-sub">After reserves</span>
+    </div>
+  </div>
+
+  <div class="pw-section">
+    <div class="pw-sec-title">Period Ledger Inputs ($)</div>
+    <div class="pw-grid">
+      <div class="pw-field">
+        <label for="pw-gross">Gross Sales</label>
+        <input id="pw-gross" type="number" min="0" step="10" value="2450" />
+      </div>
+      <div class="pw-field">
+        <label for="pw-cogs">COGS</label>
+        <input id="pw-cogs" type="number" min="0" step="5" value="620" />
+      </div>
+      <div class="pw-field">
+        <label for="pw-fees">Platform Fees</label>
+        <input id="pw-fees" type="number" min="0" step="5" value="345" />
+      </div>
+      <div class="pw-field">
+        <label for="pw-ship">Shipping Labels</label>
+        <input id="pw-ship" type="number" min="0" step="5" value="190" />
+      </div>
+      <div class="pw-field">
+        <label for="pw-exp">Supplies / Mileage</label>
+        <input id="pw-exp" type="number" min="0" step="5" value="115" />
+      </div>
+    </div>
+  </div>
+
+  <div class="pw-section">
+    <div class="pw-sec-title">Distribution Allocation</div>
+    <div class="pw-field">
+      <label for="pw-tax-pct">Tax Reserve %</label>
+      <div class="pw-slider-row">
+        <input id="pw-tax-pct" type="range" min="0" max="50" step="1" value="25" />
+        <span id="pw-tax-pct-lbl" class="pw-pct">25%</span>
+      </div>
+    </div>
+    <div class="pw-field">
+      <label for="pw-reinvest-pct">Sourcing Reinvestment %</label>
+      <div class="pw-slider-row">
+        <input id="pw-reinvest-pct" type="range" min="0" max="50" step="1" value="20" />
+        <span id="pw-reinvest-pct-lbl" class="pw-pct">20%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pw-actions">
+    <button type="button" id="pw-sync" class="pw-primary">Sync from Nifty &amp; Ledger</button>
+    <button type="button" id="pw-ask-taxi">Ask Taxi: Tax Check</button>
+    <span id="pw-status" class="pw-status" aria-live="polite"></span>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.getElementById("pnl-dist-widget");
+      if (!root) return;
+
+      const elGross = root.querySelector("#pw-gross");
+      const elCogs = root.querySelector("#pw-cogs");
+      const elFees = root.querySelector("#pw-fees");
+      const elShip = root.querySelector("#pw-ship");
+      const elExp = root.querySelector("#pw-exp");
+      const elTaxPct = root.querySelector("#pw-tax-pct");
+      const elReinvPct = root.querySelector("#pw-reinvest-pct");
+
+      const elNet = root.querySelector("#pw-net");
+      const elMargin = root.querySelector("#pw-margin");
+      const elTax = root.querySelector("#pw-tax");
+      const elTaxSub = root.querySelector("#pw-tax-sub");
+      const elReinv = root.querySelector("#pw-reinvest");
+      const elReinvSub = root.querySelector("#pw-reinvest-sub");
+      const elDraw = root.querySelector("#pw-draw");
+      const elDrawSub = root.querySelector("#pw-draw-sub");
+      const elTaxPctLbl = root.querySelector("#pw-tax-pct-lbl");
+      const elReinvPctLbl = root.querySelector("#pw-reinvest-pct-lbl");
+      const elSync = root.querySelector("#pw-sync");
+      const elTaxi = root.querySelector("#pw-ask-taxi");
+      const elStatus = root.querySelector("#pw-status");
+
+      function fmt(n) {
+        return (n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2);
+      }
+
+      function recalc() {
+        const gross = Math.max(0, parseFloat(elGross.value) || 0);
+        const cogs = Math.max(0, parseFloat(elCogs.value) || 0);
+        const fees = Math.max(0, parseFloat(elFees.value) || 0);
+        const ship = Math.max(0, parseFloat(elShip.value) || 0);
+        const exp = Math.max(0, parseFloat(elExp.value) || 0);
+
+        const taxPct = parseInt(elTaxPct.value, 10) || 0;
+        const reinvPct = parseInt(elReinvPct.value, 10) || 0;
+
+        elTaxPctLbl.textContent = taxPct + "%";
+        elReinvPctLbl.textContent = reinvPct + "%";
+
+        const net = gross - cogs - fees - ship - exp;
+        const margin = gross > 0 ? (net / gross) * 100 : 0;
+        const posNet = Math.max(0, net);
+
+        const taxAmt = posNet * (taxPct / 100);
+        const reinvAmt = posNet * (reinvPct / 100);
+        const drawAmt = net - taxAmt - reinvAmt;
+
+        elNet.textContent = fmt(net);
+        elMargin.textContent = "Margin: " + margin.toFixed(1) + "%";
+        elTax.textContent = fmt(taxAmt);
+        elTaxSub.textContent = taxPct + "% set-aside";
+        elReinv.textContent = fmt(reinvAmt);
+        elReinvSub.textContent = reinvPct + "% budget";
+        elDraw.textContent = fmt(drawAmt);
+        elDrawSub.textContent = Math.max(0, 100 - taxPct - reinvPct) + "% remaining";
+      }
+
+      [elGross, elCogs, elFees, elShip, elExp, elTaxPct, elReinvPct].forEach(function (el) {
+        el.addEventListener("input", recalc);
+      });
+      recalc();
+
+      async function sendPrompt(text) {
+        if (!window.openclaw || !window.openclaw.prompt || typeof window.openclaw.prompt.send !== "function") {
+          elStatus.textContent = "Prompt bridge unavailable.";
+          return;
+        }
+        elSync.disabled = true;
+        elTaxi.disabled = true;
+        elStatus.textContent = "Sending to SAM...";
+        try {
+          await window.openclaw.prompt.send(text);
+          elStatus.textContent = "Sent.";
+        } catch (err) {
+          elStatus.textContent = "Failed: " + (err && err.message ? err.message : String(err));
+        } finally {
+          elSync.disabled = false;
+          elTaxi.disabled = false;
+        }
+      }
+
+      elSync.addEventListener("click", function () {
+        sendPrompt("Pull my latest Nifty.ai Analytics and Listy/inventory.csv numbers, and update the pnl-distributions dashboard widget with real P&L metrics.");
+      });
+
+      elTaxi.addEventListener("click", function () {
+        const net = elNet.textContent;
+        const taxPct = elTaxPct.value;
+        sendPrompt("Use Taxi (skills/tax-strategist/SKILL.md) to review my current net profit (" + net + ") and " + taxPct + "% tax reserve, and suggest 2026 deductions (including MileIQ mileage) to minimize liability.");
+      });
+    })();
+  </script>
+</div>
