@@ -49,12 +49,12 @@ When the user explicitly approves creating a draft in Nifty.ai:
   - **Inventory & Cost:** Price, SKU (if visible on box/tag/note), Cost of goods (if provided).
   - **Shipping / Package Details:** Populate actual **weight (lb / oz)** and **package dimensions (L × W × H)** fields directly from box notes or user input (with Sync package details enabled).
   - **Marketplaces:** Keep only the requested marketplaces selected (eBay, Poshmark, Mercari).
-  - **Photos:** Upload all buyer-facing item photos; exclude internal shipping/box-note photos.
+  - **Photos:** Upload all buyer-facing item photos; exclude internal shipping/box-note and whiteboard spec photos.
 - Save as **Draft** only—never click **List item** / publish without explicit approval.
 
 ## Telegram Photo-to-Nifty-Draft Rule (Option B — Pre-Approved)
 
-When the owner (`9083835310`) sends item photos with prep details (e.g. `SKU | Weight | Dimensions | COGS | Condition/Flaws`, or a box-label photo + COGS) via **Telegram (`@thomas_listy_bot`)**:
+When the owner (`9083835310`) sends item photos with prep details (e.g. `SKU | Weight | Dimensions | COGS | Condition/Flaws`, a box-label photo + COGS, or a **whiteboard photo** showing `SKU#`, `Weight`, `Dimensions`, `COGS`, and condition notes) via **Telegram (`@thomas_listy_bot`)** or dashboard:
 - Automatically run the 4-step Reselling Specialist workflow (Brave comps, SEO titles, description, shipping/profit math).
 - If weight, dimensions, and COGS are present (and Nifty.ai is signed in), **automatically create an unpublished Draft** in Nifty.ai via `nifty-draft-listing` without asking for another confirmation—still **never** click Publish / List item.
 - Reply in Telegram with the Nifty Draft URL, suggested price range, and any missing info needed before listing.

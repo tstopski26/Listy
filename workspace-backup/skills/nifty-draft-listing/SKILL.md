@@ -14,7 +14,7 @@ Use this procedure when the user explicitly asks to create a draft listing in Ni
 
 ## 2. Stage and Upload Buyer-Facing Photos
 
-- Copy only buyer-facing item photos into `/tmp/openclaw/uploads/` (exclude internal box-note or weight-sticker photos) because `browser(action="upload")` rejects paths outside the inbound/uploads directory.
+- Copy only buyer-facing item photos into `/tmp/openclaw/uploads/` (exclude internal box-note, weight-sticker, or whiteboard spec photos) because `browser(action="upload")` rejects paths outside the inbound/uploads directory.
 - Call `browser(action="upload", dashboard="nifty-login", element="input[type='file']", paths=[...])` using `element: "input[type='file']"` because the dropzone intercepts clicks on the Choose File ref.
 
 ## 3. Fill All Derivable Fields
